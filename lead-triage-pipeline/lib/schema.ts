@@ -34,6 +34,7 @@ export const FALLBACK_EXTRACTED: Extracted = {
 // What the API accepts
 export const IngestBodySchema = z.object({
   source: z.enum(SOURCES).default("form"),
-  raw_text: z.string().trim().min(1, "raw_text must be a non-empty string"),
+  raw_text: z.string().trim().min(1, "raw_text must be a non-empty string")
+  .max(20000, "raw_text must be at most 20000 characters"),
   external_id: z.string().optional(),
 });
