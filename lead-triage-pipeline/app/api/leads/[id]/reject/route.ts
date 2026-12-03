@@ -19,7 +19,7 @@ export async function POST(
     UPDATE leads
     SET status = 'REJECTED', updated_at = now()
     WHERE id = ${id}
-      AND status IN ('NEEDS_REVIEW', 'AUTO_QUALIFIED')
+      AND status ('NEEDS_REVIEW')
     RETURNING id
   `;
 

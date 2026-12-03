@@ -97,7 +97,7 @@ export default function LeadDrawer({
                 </select>
               </div>
               <p className="text-xs text-gray-500">
-                confidence: {lead.extracted?.confidence_score} · missing: {lead.extracted?.missing_fields.join(", ") || "none"}
+                confidence: {lead.extracted?.confidence_score ?? "—"} · missing: {(lead.extracted?.missing_fields ?? []).join(", ") || "none"}
               </p>
             </section>
 
@@ -127,9 +127,11 @@ export default function LeadDrawer({
             <section>
               <h3 className="mb-2 text-sm font-semibold">Execution trace</h3>
               <ol className="space-y-2 border-l pl-3">
-                {(lead.trace ?? []).map((t, i) => (
+                {(Array.isArray(lead.trace) ? lead.trace : []).map((t, i) => (
                   <li key={i} className="text-xs">
-                    <div className="font-medium">{t.step} <span className="font-normal text-gray-400">{new Date(t.at).toLocaleTimeString()}</span></div>
+                    <div className="font-medium">{t.step} <span className="font-normal text-gray-400">{t.at && !isNaN(Date.parse(t.at))
+  ? t.at ? new Date(t.at).toLocaleTimeString() : "Time unavailable"
+  : "Time unavailable"}</span></div>
                     {t.detail !== undefined && (
                       <details>
                         <summary className="cursor-pointer text-gray-500">details</summary>

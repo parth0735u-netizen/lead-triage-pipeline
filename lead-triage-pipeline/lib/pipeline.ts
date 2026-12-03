@@ -34,6 +34,7 @@ export async function processLead(
 
   // 3. Extract structured lead data
   const extraction = await extractLead(rawText);
+  console.log("GROQ EXTRACTION DEBUG:", extraction);
   const extracted: Extracted = extraction.extracted;
 
   // 4. Enrich lead information
@@ -49,10 +50,30 @@ export async function processLead(
 
   // 6. Save the lead in Supabase
   const trace = [
-    { step: "extraction", attempts: extraction.attempts },
-    { step: "enrichment", errors: enrichment.enrichment_errors },
-    { step: "routing", reason: decision.reason },
-  ];
+  {
+    step: "extraction",
+    at: new Date().toISOString(),
+    detail: {
+      attempts: extraction.attempts,
+      usedFallback: extraction.usedFallback,
+      errors: extraction.errors,
+      extracted: extraction.extracted,
+    },
+  },
+  {
+    step: "enrichment",
+    at: new Date().toISOString(),
+    detail: enrichment,
+  },
+  {
+    step: "routing",
+    at: new Date().toISOString(),
+    detail: {
+      status: decision.status,
+      reason: decision.reason,
+    },
+  },
+];
 
   const rows = await sql`
     INSERT INTO leads (

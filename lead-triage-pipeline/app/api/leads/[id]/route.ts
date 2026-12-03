@@ -4,9 +4,7 @@ import { isUuid } from "@/lib/leads";
 import { enrichLead } from "@/lib/enrich";
 import type { Extracted } from "@/lib/schema";
 
-export const runtime = "nodejs";
 export const maxDuration = 30;
-export const dynamic = "force-dynamic";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -25,7 +23,22 @@ export async function GET(_req: Request, { params }: Ctx) {
     return Response.json({ error: "Lead not found" }, { status: 404 });
   }
 
-  return Response.json(lead);
+  const parseJsonField = (value: unknown, fallback: unknown) => {
+  if (typeof value !== "string") return value ?? fallback;
+
+  try {
+    return JSON.parse(value);
+  } catch {
+    return fallback;
+  }
+};
+
+return Response.json({
+  ...lead,
+  extracted: parseJsonField(lead.extracted, null),
+  enrichment: parseJsonField(lead.enrichment, null),
+  trace: parseJsonField(lead.trace, []),
+});
 }
 
 // Empty string becomes null

@@ -3,7 +3,6 @@ import { z } from "zod";
 import { assertSafeUrl } from "@/lib/enrich";
 import { getWebhookUrl, setWebhookUrl } from "@/lib/webhook";
 
-export const runtime = "nodejs";
 
 export async function GET() {
   try {

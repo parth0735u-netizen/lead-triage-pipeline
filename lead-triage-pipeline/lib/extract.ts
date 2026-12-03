@@ -1,7 +1,7 @@
 import { ExtractedSchema, FALLBACK_EXTRACTED, type Extracted } from "./schema";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "llama-3.3-70b-versatile"; // check the Groq console if this name is rejected
+const MODEL = "openai/gpt-oss-120b"; // check the Groq console if this name is rejected
 const MAX_INPUT_CHARS = 4000;
 
 const SYSTEM_PROMPT = `You extract structured lead data from messy inbound messages.
